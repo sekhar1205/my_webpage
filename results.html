@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Results</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+    }
+    h1 {
+        color: #ea833f;
+        font-size: 28px;
+    }
+    input, button {
+        padding: 8px;
+        font-size: 16px;
+        margin: 5px;
+    }
+    button {
+        background-color: darkgreen;
+        border: none;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    button:hover {
+        background-color: darkgreen;
+    }
+    table {
+        border-collapse: collapse;
+        width: 95%;
+        margin: 20px auto;
+        background: #fff8dc;
+        box-shadow: 0px 0px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: center;
+    }
+    th {
+        background: #ffcc00;
+    }
+    .summary {
+        background: #f9f9c0;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>Student Results</h1>
+<label>Roll No:</label>
+<input type="number" id="rollNo" placeholder="Enter Roll Number">
+<button onclick="getResult()">Submit</button>
+
+<div id="result"></div>
+
+<script>
+    const students = {
+        11: { name: "Duba Tarun", results: sampleResults(), sgpa: 8.66, cgpa: 8.40, subjectsPassed: 10, totalCredits: 22.00 },
+        54: { name: "Tanakala Sekhar", results: sampleResults(), sgpa: 8.20, cgpa: 8.10, subjectsPassed: 10, totalCredits: 22.00 },
+        15: { name: "Inkuri Benerji", results: sampleResults(), sgpa: 7.80, cgpa: 7.90, subjectsPassed: 10, totalCredits: 22.00 },
+        23: { name: "Kondala Sridhar", results: sampleResults(), sgpa: 8.30, cgpa: 8.15, subjectsPassed: 10, totalCredits: 22.00 },
+        18: { name: "Kanithi Narendra", results: sampleResults(), sgpa: 8.75, cgpa: 8.50, subjectsPassed: 10, totalCredits: 22.00 },
+        20: { name: "Karumoju Sathvik", results: sampleResults(), sgpa: 8.10, cgpa: 8.05, subjectsPassed: 10, totalCredits: 22.00 },
+    };
+
+    function sampleResults() {
+        return [
+            { code: "23BHT212", subject: "Statistical Methods", grade: "S", credits: 3.00 },
+            { code: "23CAT203", subject: "Object Oriented Programming", grade: "B", credits: 3.00 },
+            { code: "23CDT201", subject: "Fundamentals of Data Science", grade: "A", credits: 3.00 },
+            { code: "23CAT205", subject: "Data Mining", grade: "B", credits: 3.00 },
+            { code: "23CST205", subject: "Operating Systems", grade: "C", credits: 2.00 },
+            { code: "23ESL209", subject: "Advanced Coding Lab - I", grade: "A", credits: 1.50 },
+            { code: "23CAL202", subject: "Java Lab", grade: "S", credits: 1.50 },
+            { code: "23CDL201", subject: "Data Science Lab", grade: "A", credits: 1.50 },
+            { code: "23CDS205", subject: "Skill Enhancement-II", grade: "A", credits: 1.50 },
+            { code: "23BHT208", subject: "Design Thinking", grade: "B", credits: 2.00 }
+        ];
+    }
+
+    function getResult() {
+        const rollNo = document.getElementById("rollNo").value;
+        const resultDiv = document.getElementById("result");
+
+        if (students[rollNo]) {
+            const student = students[rollNo];
+            let tableHTML = `
+                <h2>${student.name}</h2>
+                <table>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Code</th>
+                        <th>Subject</th>
+                        <th>Grade</th>
+                        <th>Credits</th>
+                        <th>Status</th>
+                    </tr>
+            `;
+
+            student.results.forEach((res, index) => {
+                tableHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${res.code}</td>
+                        <td>${res.subject}</td>
+                        <td>${res.grade}</td>
+                        <td>${res.credits.toFixed(2)}</td>
+                        <td>P</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                <tr class="summary">
+                    <td colspan="6">
+                        SGPA: ${student.sgpa} &nbsp;&nbsp; 
+                        CGPA: ${student.cgpa} &nbsp;&nbsp; 
+                        Subjects Passed: ${student.subjectsPassed} &nbsp;&nbsp; 
+                        Total Credits: ${student.totalCredits.toFixed(2)}
+                    </td>
+                </tr>
+            </table>
+            `;
+
+            resultDiv.innerHTML = tableHTML;
+        } else {
+            resultDiv.innerHTML = "<p style='color:red;'>No record found for Roll No: " + rollNo + "</p>";
+        }
+    }
+</script>
+
+</body>
+</html>
